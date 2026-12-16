@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KKY Studio 独立游戏与 Mac 工具。Play Yunxi in your browser and download Codex Meter for Mac.">
+<link rel="icon" href="assets/avatar.jpg">
+<title>KKY Studio · 独立游戏与 Mac 工具</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffaf2;--ink:#372827;--soft:#715c54;--line:#42231421;--red:#b42d20;--card:#fffefa}
+body{margin:auto;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;max-width:1180px;padding:0 40px}
+header,nav,footer,.row,.buttons,.identity{display:flex;align-items:center;gap:20px}
+header,footer,.row{justify-content:space-between}
+header{height:86px}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}a:hover{color:var(--red)}a:focus-visible,button:focus-visible{outline:3px solid #4382c8;outline-offset:4px}
+.identity{gap:7px;letter-spacing:3px;font-size:14px;font-weight:800}.identity img{width:85px}
+nav{font-weight:600;font-size:15px}button{background:none;border:0;border-radius:30px;padding:7px 15px}
+#language{border:1px solid var(--line);font-size:14px}
+.hero{border-radius:32px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#ffebcd,#ffc3a4);padding:clamp(36px,5vw,78px);color:#382724}
+.hero img{position:absolute;right:0;top:0;width:43%;height:100%;object-fit:cover;object-position:center 43%;mask-image:linear-gradient(90deg,transparent,#000 21%);z-index:-1}
+.eyebrow{color:#9a2e1f;font-size:13px;font-weight:800;letter-spacing:3px}
+h1{margin:16px 0 20px;font-size:clamp(32px,4.4vw,60px);line-height:1.15;letter-spacing:-.045em}
+.hero p{margin:0;max-width:58%;font-size:17px}
+.row{margin:44px 0 20px}h2,h3{margin:0;letter-spacing:-.03em}h2{font-size:27px}h3{font-size:25px}
+.filters{display:flex;font-size:14px;color:var(--soft);gap:2px}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+article{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.visual{aspect-ratio:1.77;display:block;overflow:hidden;background:#e4e8e9}.visual img{width:100%;height:100%;object-fit:cover;display:block}
+.tool img{object-fit:contain;background:#e7edf2}
+.info{padding:24px 26px;display:flex;flex-direction:column;flex:1}
+.type{font-size:13px;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:5px}
+p{margin:9px 0 20px}.info p,small,footer{color:var(--soft)}
+.buttons{margin-top:auto;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:600}
+.game .buttons{margin-bottom:33px}.action{display:inline-flex;align-items:center;gap:12px;background:#b92e21;color:white;padding:11px 19px;border-radius:28px}
+.action:hover{background:#872219;color:white}small{margin-top:12px;font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:22px 0 34px;font-size:14px}
+@media(prefers-color-scheme:dark){:root{--paper:#231f20;--ink:#fff4de;--card:#302b2b;--line:#fff2dc30;--red:#ffab92;--soft:#d3bfaf}.identity img{filter:brightness(0) invert(.96)}}
+@media(max-width:740px){body{padding:0 16px}header{height:70px}.identity img{width:64px}.identity{font-size:11px;letter-spacing:2px}nav{gap:10px;font-size:13px}#language{padding:5px 10px}.hero{padding:26px 21px;border-radius:23px}.hero img{height:147px;width:36%;mask-image:radial-gradient(ellipse 70% 70% at 65% 34%,black 57%,transparent);object-position:45% center}.hero p{max-width:none;font-size:15px}.eyebrow{font-size:10px;letter-spacing:1px}h1{font-size:clamp(23px,6.4vw,34px);margin:18px 0 36px}.row{margin:30px 0 14px}h2{font-size:21px}.filters button{padding:5px 10px}#works{grid-template-columns:1fr;gap:18px}.info{padding:19px}.buttons{gap:13px}.game .buttons{margin-bottom:0}footer{margin-top:26px;font-size:12px}}
+</style></head>
+<body>
+<header><a class="identity" href="./"><img src="assets/logo.svg" alt="KKY">STUDIO</a><nav><a href="https://github.com/KKYStudio">GitHub ↗</a><button id="language">English</button></nav></header>
+<main><section class="hero"><img src="assets/avatar.jpg" alt=""><div class="eyebrow">MADE BY KKY</div><h1></h1><p></p></section>
+<div class="row"><h2></h2><div class="filters"></div></div><section id="works"></section></main>
+<footer><span>© KKY Studio</span><a href="https://github.com/KKYStudio?tab=repositories"></a></footer>
+<noscript><a href="https://kkystudio.github.io/yunxi/">云溪小筑 · Play Yunxi</a> / <a href="https://github.com/KKYStudio/codex-meter/releases">下载 · Codex Meter</a></noscript>
+<script src="works.js"></script>
+<script>
+const $=q=>document.querySelector(q)
+let saved;try{saved=localStorage.getItem('language')}catch{};let lang=saved||(navigator.language.startsWith('zh')?'zh':'en'),filter='all'
+const t=pair=>pair[lang==='zh'?0:1]
+function render(){
+ document.documentElement.lang=t(['zh-CN','en'])
+ document.title='KKY Studio · '+t(['独立游戏与 Mac 工具','Indie games & Mac tools'])
+ $('#language').textContent=t(['English','简体中文'])
+ $('h1').innerHTML=t(['做点好玩的，<br>也做点好用的。','Games for breaks.<br>Tools for work.'])
+ $('.hero p').textContent=t(['你好，我是 KKY。在这里试玩我的独立游戏，下载我做的 Mac 工具。','Hi, I’m KKY. Play my indie games in your browser or pick up a tool for your Mac.'])
+ $('h2').textContent=t(['作品','Projects'])
+ $('footer a').textContent=t(['全部代码仓库','All repositories'])+' ↗'
+ $('.filters').innerHTML=[['all','全部','All'],['game','游戏','Games'],['tool','工具','Tools']].map(([v,z,e])=>'<button data-filter="'+v+'" aria-pressed="'+(v===filter)+'">'+t([z,e])+'</button>').join('')
+ $('#works').innerHTML=works.filter(w=>filter==='all'||w.kind===filter).map(w=>{
+ const game=w.kind==='game', name=t(w.name), repo='https://github.com/KKYStudio/'+w.repo
+ return `<article class="${w.kind}"><a href="${game?w.url:w.extra}" class="visual"><img src="assets/${w.image}" alt="${name}"></a>
+ <div class="info"><div class="type">${t(w.platform)}</div><h3>${name}</h3><p>${t(w.copy)}</p>
+ <div class="buttons"><a class="action" href="${w.url}">${game?t(['在线试玩 ↗','Play now ↗']):t(['下载 DMG ↓','Get DMG ↓'])}</a><a href="${w.extra}">${t(w.label)}</a><a href="${repo}">${t(['源码','Source'])} ↗</a></div>${w.note?'<small>'+t(w.note)+'</small>':''}</div></article>`
+ }).join('')
+}
+$('#language').onclick=()=>{lang=t(['en','zh']);try{localStorage.setItem('language',lang)}catch{};render()}
+$('.filters').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;render();$('.filters [aria-pressed=true]').focus({preventScroll:true})}}
+render()
+</script></body></html>
